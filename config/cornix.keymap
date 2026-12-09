@@ -12,10 +12,10 @@
 // 長押しの判定時間（Vial の Tapping term と同じ）
 #define TAPPING_TERM 250
 
-// Combo：押す時間の差の上限と、直前の打鍵からこれだけ空いていないと Combo を判定しない時間
+// Combo：押す時間の差の上限
 #define COMBO_TIMEOUT 70
-// Karabiner の薙刀式の同時押しの幅（90ms）と揃える。これより短いと、X→J のような同時押しで J が待たされて失敗する
-#define COMBO_PRIOR_IDLE 90
+// 直前の打鍵からの間隔（require-prior-idle-ms）は付けない。打ってすぐの D+F / J+K でも効くようにするため
+// 薙刀式に戻すなら 90 を付け直す（Karabiner の薙刀式の同時押しの幅と同じ。付けないと X→J のような同時押しで J が待たされて失敗する）
 
 // 短く押すと Tab、長押しで Ctrl
 // 押している間にほかのキーを押したら、すぐ Ctrl と判定する（Ctrl+H を素早く打っても Tab にならないように）
@@ -57,7 +57,6 @@
             bindings = <&kp LANG1>;
             key-positions = <19 20>;
             timeout-ms = <COMBO_TIMEOUT>;
-            require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         // D＋F で英数
@@ -65,7 +64,6 @@
             bindings = <&kp LANG2>;
             key-positions = <15 16>;
             timeout-ms = <COMBO_TIMEOUT>;
-            require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
     };
 
