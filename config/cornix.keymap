@@ -97,7 +97,7 @@
         raise_layer {
             display-name = "Raise";
             bindings = <
-&trans      &kp LS(N1)  &kp LS(N2)  &kp LS(N3)  &kp LS(N4)  &kp LS(N5)  &kp TILDE   &kp SQT     &kp DQT     &kp UNDER   &kp PIPE    &kp BSPC
+&trans      &kp LS(N1)  &kp LS(N2)  &kp LS(N3)  &kp LS(N4)  &kp LS(N5)  &kp TILDE   &kp SQT     &kp DQT     &kp UNDER   &kp EQUAL   &kp BSPC
 &trans      &kp CARET   &kp AMPS    &kp ASTRK   &kp LPAR    &kp RPAR    &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT   &none       &kp DEL
 &trans      &kp LBKT    &kp RBKT    &kp LBRC    &kp RBRC    &kp GRAVE   &trans      &trans      &kp HOME    &kp RET     &kp PG_UP   &kp END     &none       &trans
 &trans      &trans      &trans      &trans      &mo 3       &mo 3       &trans      &trans      &trans      &trans      &trans      &trans
