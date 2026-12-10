@@ -31,8 +31,43 @@
     tapping-term-ms = <TAPPING_TERM>;
 };
 
+// ホームロウ・モッド（A S D F / J K L ; を長押しで ⌃ ⌥ ⌘ ⇧。Raise の左手中段と同じ並び）
+// 左手・右手・親指の段のキー番号。長押しを修飾キーにするのは、反対の手か親指の段のキーを押したときだけ
+#define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 30
+#define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 31 32 33 34 35 36 37
+#define THUMBS 38 39 40 41 42 43 44 45 46 47 48 49
+// 長押しと判定する時間
+#define HRM_TAPPING_TERM 280
+// 直前の打鍵からこの時間内に押したら必ず文字にする（文章を打っている途中で修飾キーにならないように）
+#define HRM_PRIOR_IDLE 150
+
 / {
     behaviors {
+        // 左手のホームロウ・モッド
+        hml: home_row_mod_left {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "balanced";
+            tapping-term-ms = <HRM_TAPPING_TERM>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
+            hold-trigger-key-positions = <KEYS_R THUMBS>;
+            // 同じ手の判定はキーを離すときにする（同じ手のホームロウ・モッドを重ねて ⌘⇧ などにできるように）
+            hold-trigger-on-release;
+        };
+        // 右手のホームロウ・モッド
+        hmr: home_row_mod_right {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "balanced";
+            tapping-term-ms = <HRM_TAPPING_TERM>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+            hold-trigger-on-release;
+        };
         // M：Ctrl を押しているときだけ Enter を送る（Ctrl は外して送る）
         ctrl_m_enter: ctrl_m_enter {
             compatible = "zmk,behavior-mod-morph";
@@ -74,7 +109,7 @@
             display-name = "Base";
             bindings = <
 &kp ESC               &kp Q                 &kp W                 &kp E                 &kp R                 &kp T                 &kp Y                 &kp U                 &kp I                 &kp O                 &kp P                 &kp BSLH
-&mt LCTRL TAB         &kp A                 &kp S                 &kp D                 &kp F                 &kp G                 &kp H                 &kp J                 &kp K                 &kp L                 &kp SEMI              &kp MINUS
+&mt LCTRL TAB         &hml LCTRL A          &hml LALT S           &hml LGUI D           &hml LSHFT F             &kp G                 &kp H                 &hmr RSHFT J          &hmr RGUI K           &hmr RALT L           &hmr RCTRL SEMI             &kp MINUS
 &kp LSHFT             &kp Z                 &kp X                 &kp C                 &kp V                 &kp B                 &kp C_MUTE            &none                 &kp N                 &ctrl_m_enter         &kp COMMA             &kp DOT               &kp FSLH              &kp RSHFT
 &kp LALT              &kp LALT              &kp LC(LS(LG(N4)))    &kp LGUI              &lt 1 LANG2           &kp SPACE             &kp RET               &lt 2 LANG1           &kp TAB               &kp LC(LA(LGUI))      &kp RALT              &kp RCTRL
             >;
