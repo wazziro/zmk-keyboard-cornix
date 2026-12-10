@@ -115,6 +115,18 @@
         };
     };
 
+    combos {
+        compatible = "zmk,combos";
+
+        // D＋/ の同時押しで ?（D の ⇧ が間に合わず「d・」になるのを防ぐため）
+        combo_question {
+            bindings = <&kp QMARK>;
+            key-positions = <15 36>;
+            timeout-ms = <70>;
+            layers = <0>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -132,7 +144,7 @@
         lower_layer {
             display-name = "Lower";
             bindings = <
-&trans            &none             &none             &none             &none             &none             &kp LBKT          &kp N7            &kp N8            &kp N9            &kp RBKT          &kp BSPC
+&trans            &none             &none             &none             &none             &none             &kp LBKT          &kp N7            &kp N8            &kp N9            &kp N0            &kp RBKT
 &trans            &kp TAB           &kp LG(SPACE)     &kp LS(LG(LBKT))  &kp LS(LG(RBKT))  &kp LG(RBKT)      &kp FSLH          &kp N4            &kp N5            &kp N6            &kp MINUS         &kp PLUS
 &trans            &none             &kp LG(W)         &none             &none             &none             &trans            &trans            &kp N0            &kp N1            &kp N2            &kp N3            &kp DOT           &none
 &trans            &trans            &trans            &trans            &trans            &trans            &trans            &mo 3             &kp EQUAL         &trans            &trans            &trans
@@ -144,7 +156,7 @@
             display-name = "Raise";
             bindings = <
 &trans      &none       &none       &none       &none       &none       &kp TILDE   &kp SQT     &kp DQT     &kp UNDER   &kp EQUAL   &kp BSPC
-&trans      &kp LCTRL   &kp LALT    &kp LGUI    &kp LSHFT   &none       &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT   &none       &kp DEL
+&trans      &kp LCTRL   &kp LALT    &kp LSHFT   &kp LGUI    &none       &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT   &none       &kp DEL
 &trans      &none       &none       &none       &none       &kp GRAVE   &trans      &trans      &kp HOME    &kp RET     &kp PG_UP   &kp END     &none       &trans
 &trans      &trans      &trans      &trans      &mo 3       &mo 3       &trans      &trans      &trans      &trans      &trans      &trans
             >;
