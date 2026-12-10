@@ -12,11 +12,6 @@
 // 長押しの判定時間（Vial の Tapping term と同じ）
 #define TAPPING_TERM 250
 
-// Combo：押す時間の差の上限
-#define COMBO_TIMEOUT 70
-// 直前の打鍵からの間隔（require-prior-idle-ms）は付けない。打ってすぐの D+F / J+K でも効くようにするため
-// 薙刀式に戻すなら 90 を付け直す（Karabiner の薙刀式の同時押しの幅と同じ。付けないと X→J のような同時押しで J が待たされて失敗する）
-
 // 短く押すと Tab、長押しで Ctrl
 // 押している間にほかのキーを押したら、すぐ Ctrl と判定する（Ctrl+H を素早く打っても Tab にならないように）
 &mt {
@@ -31,38 +26,59 @@
     tapping-term-ms = <TAPPING_TERM>;
 };
 
-// ホームロウ・モッド（A S D F / J K L ; を長押しで ⌃ ⌥ ⌘ ⇧。Raise の左手中段と同じ並び）
+// ホームロウ・モッド（A S D F を長押しで ⌃ ⌥ ⇧ ⌘、J K L ; は左右対称で ⌘ ⇧ ⌥ ⌃。よく使う順に、⌘ を人差し指・⇧ を中指に）
 // 左手・右手・親指の段のキー番号。長押しを修飾キーにするのは、反対の手か親指の段のキーを押したときだけ
 #define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 30
 #define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 31 32 33 34 35 36 37
 #define THUMBS 38 39 40 41 42 43 44 45 46 47 48 49
-// 長押しと判定する時間
-#define HRM_TAPPING_TERM 280
+// 長押しと判定する時間。押し続けた時間だけで判定する（左右の速い打鍵で修飾キーにならないように）
+#define HRM_TAPPING_TERM 200
 // 直前の打鍵からこの時間内に押したら必ず文字にする（文章を打っている途中で修飾キーにならないように）
 #define HRM_PRIOR_IDLE 150
 
 / {
     behaviors {
         // 左手のホームロウ・モッド
+        // 左右の速い打鍵（sh など）で誤って修飾キーにならないよう、押し続けた時間だけで判定する
+        // ほかのキーを押して離しても、HRM_TAPPING_TERM まで押していなければ文字にする
         hml: home_row_mod_left {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
-            flavor = "balanced";
+            flavor = "tap-preferred";
             tapping-term-ms = <HRM_TAPPING_TERM>;
+            // 長く押しても、ほかのキーを押さずに離したら文字にする（K の Shift を押しながらゆっくり S を打っても大文字の S になるように）
+            retro-tap;
             quick-tap-ms = <175>;
             require-prior-idle-ms = <HRM_PRIOR_IDLE>;
             hold-trigger-key-positions = <KEYS_R THUMBS>;
             // 同じ手の判定はキーを離すときにする（同じ手のホームロウ・モッドを重ねて ⌘⇧ などにできるように）
             hold-trigger-on-release;
         };
+        // G：長押しで Lower（左手で押さえて、右手で数字を打つ）。判定はホームロウ・モッドと同じ
+        hlt: home_row_layer_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&kp>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <HRM_TAPPING_TERM>;
+            retro-tap;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
+            hold-trigger-key-positions = <KEYS_R THUMBS>;
+            hold-trigger-on-release;
+        };
         // 右手のホームロウ・モッド
+        // 左右の速い打鍵（lt など）で誤って修飾キーにならないよう、押し続けた時間だけで判定する
+        // ほかのキーを押して離しても、HRM_TAPPING_TERM まで押していなければ文字にする
         hmr: home_row_mod_right {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
-            flavor = "balanced";
+            flavor = "tap-preferred";
             tapping-term-ms = <HRM_TAPPING_TERM>;
+            // 長く押しても、ほかのキーを押さずに離したら文字にする（D の Shift を押しながらゆっくり L を打っても大文字の L になるように）
+            retro-tap;
             quick-tap-ms = <175>;
             require-prior-idle-ms = <HRM_PRIOR_IDLE>;
             hold-trigger-key-positions = <KEYS_L THUMBS>;
@@ -84,24 +100,6 @@
         };
     };
 
-    combos {
-        compatible = "zmk,combos";
-
-        // J＋K でかな
-        combo_kana {
-            bindings = <&kp LANG1>;
-            key-positions = <19 20>;
-            timeout-ms = <COMBO_TIMEOUT>;
-        };
-
-        // D＋F で英数
-        combo_eisu {
-            bindings = <&kp LANG2>;
-            key-positions = <15 16>;
-            timeout-ms = <COMBO_TIMEOUT>;
-        };
-    };
-
     keymap {
         compatible = "zmk,keymap";
 
@@ -109,7 +107,7 @@
             display-name = "Base";
             bindings = <
 &kp ESC               &kp Q                 &kp W                 &kp E                 &kp R                 &kp T                 &kp Y                 &kp U                 &kp I                 &kp O                 &kp P                 &kp BSLH
-&mt LCTRL TAB         &hml LALT A           &hml LGUI S           &hml LSHFT D          &kp F                     &kp G                 &kp H                 &kp J                 &hmr RSHFT K          &hmr RGUI L           &hmr RALT SEMI              &hmr RCTRL MINUS
+&mt LCTRL TAB         &hml LCTRL A          &hml LALT S           &hml LSHFT D          &hml LGUI F           &hlt 1 G              &kp H                 &hmr RGUI J           &hmr RSHFT K          &hmr RALT L           &hmr RCTRL SEMI       &kp MINUS
 &kp LSHFT             &kp Z                 &kp X                 &kp C                 &kp V                 &kp B                 &kp C_MUTE            &none                 &kp N                 &ctrl_m_enter         &kp COMMA             &kp DOT               &kp FSLH              &kp RSHFT
 &kp LALT              &kp LALT              &kp LC(LS(LG(N4)))    &kp LGUI              &lt 1 LANG2           &kp SPACE             &kp RET               &lt 2 LANG1           &kp TAB               &kp RCTRL            &kp RALT              &kp LC(LA(LGUI))
             >;
