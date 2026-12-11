@@ -577,6 +577,19 @@
             timeout-ms = <100>;
             layers = <BASE>;
         };
+        // 薙刀式と同じ F＋G で英数、H＋J でかなも使えるようにする（D＋F・J＋K とどちらが手に合うか試すため）
+        combo_eisu_fg {
+            bindings = <&kp LANG2>;
+            key-positions = <16 17>;
+            timeout-ms = <100>;
+            layers = <BASE>;
+        };
+        combo_kana_hj {
+            bindings = <&kp LANG1>;
+            key-positions = <18 19>;
+            timeout-ms = <100>;
+            layers = <BASE>;
+        };
 
         // V＋/ の同時押しで ?（V の ⇧ が間に合わず「v・」になるのを防ぐため）
         combo_question {
