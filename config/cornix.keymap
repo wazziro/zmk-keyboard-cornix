@@ -547,17 +547,17 @@
         compatible = "zmk,combos";
 
         // D＋/ の同時押しで ?（D の ⇧ が間に合わず「d・」になるのを防ぐため）
-        // D＋F で英数、J＋K でかな（ホームロウ・モッドは同じ手のキーを押すとすぐ文字になるので、同時押しとぶつからない）
+        // D＋F で英数、J＋K でかな。押す時間の差が 100ms 以内なら同時押し（ホームロウ・モッドは同じ手のキーを押すとすぐ文字になるので、同時押しとぶつからない）
         combo_eisu {
             bindings = <&kp LANG2>;
             key-positions = <15 16>;
-            timeout-ms = <70>;
+            timeout-ms = <100>;
             layers = <BASE>;
         };
         combo_kana {
             bindings = <&kp LANG1>;
             key-positions = <19 20>;
-            timeout-ms = <70>;
+            timeout-ms = <100>;
             layers = <BASE>;
         };
 
