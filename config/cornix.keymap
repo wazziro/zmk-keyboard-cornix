@@ -74,9 +74,9 @@
             tapping-term-ms = <HRM_TAPPING_TERM>;
             quick-tap-ms = <175>;
             require-prior-idle-ms = <HRM_PRIOR_IDLE>;
+            // 長押しの判定時間より前に同じ手のキーを押したら、その場で文字にする（修飾キーは反対の手か親指と組み合わせて使う）
+            // 同じ手で修飾キーを重ねる（D＋F で ⇧⌘ など）のはできなくてよい。そのかわり D＋F・J＋K を英数・かなの同時押しに使える
             hold-trigger-key-positions = <KEYS_R THUMBS>;
-            // 同じ手の判定はキーを離すときにする（同じ手のホームロウ・モッドを重ねて ⌘⇧ などにできるように）
-            hold-trigger-on-release;
         };
         // 左手のホームロウ・モッドの retro-tap 版：⇧ が押されているときだけ使う（下の HRM_MORPH）
         // 長く押しても、ほかのキーを押さずに離したら文字にする（⇧ を押しながらゆっくり押しても大文字が入るように）
@@ -90,7 +90,6 @@
             quick-tap-ms = <175>;
             require-prior-idle-ms = <HRM_PRIOR_IDLE>;
             hold-trigger-key-positions = <KEYS_R THUMBS>;
-            hold-trigger-on-release;
         };
         // G：長押しで Lower（左手で押さえて、右手で数字を打つ）。判定はホームロウ・モッドと同じ
         hlt: home_row_layer_tap {
@@ -126,7 +125,6 @@
             quick-tap-ms = <175>;
             require-prior-idle-ms = <HRM_PRIOR_IDLE>;
             hold-trigger-key-positions = <KEYS_L THUMBS>;
-            hold-trigger-on-release;
         };
         // 右手のホームロウ・モッドの retro-tap 版：⇧ が押されているときだけ使う（下の HRM_MORPH）
         hmr_rt: home_row_mod_right_retro {
@@ -139,7 +137,6 @@
             quick-tap-ms = <175>;
             require-prior-idle-ms = <HRM_PRIOR_IDLE>;
             hold-trigger-key-positions = <KEYS_L THUMBS>;
-            hold-trigger-on-release;
         };
 
         // ⇧ 以外のホームロウ・モッド（A S F / J L ;）：⇧ が押されていなければ普通版、押されていれば retro-tap 版を使う
@@ -550,6 +547,20 @@
         compatible = "zmk,combos";
 
         // D＋/ の同時押しで ?（D の ⇧ が間に合わず「d・」になるのを防ぐため）
+        // D＋F で英数、J＋K でかな（ホームロウ・モッドは同じ手のキーを押すとすぐ文字になるので、同時押しとぶつからない）
+        combo_eisu {
+            bindings = <&kp LANG2>;
+            key-positions = <15 16>;
+            timeout-ms = <70>;
+            layers = <BASE>;
+        };
+        combo_kana {
+            bindings = <&kp LANG1>;
+            key-positions = <19 20>;
+            timeout-ms = <70>;
+            layers = <BASE>;
+        };
+
         combo_question {
             bindings = <&kp QMARK>;
             key-positions = <15 36>;
