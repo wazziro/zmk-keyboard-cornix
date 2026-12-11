@@ -43,8 +43,8 @@
     tapping-term-ms = <TAPPING_TERM>;
 };
 
-// ボトムロウ・モッド（Z X C V を長押しで ⌃ ⌥ ⇧ ⌘、M , . / は左右対称で ⌘ ⇧ ⌥ ⌃。よく使う順に、⌘ を人差し指・⇧ を中指に）
-// ホームの D＋F・J＋K を英数・かなの同時押しに使うため、修飾キーは下の段に置く（名前は hm_ のまま）
+// ホームロウ・モッド（A S D を長押しで ⌃ ⌥ ⇧、G で ⌘。右手は左右対称で H ⌘、K L ; で ⇧ ⌥ ⌃）
+// ⌘ を F・J ではなく G・H に置くのは、D＋F・J＋K を英数・かなの同時押しに使っても、D＋G で ⇧⌘ を重ねられるようにするため
 // 左手・右手・親指の段のキー番号。長押しを修飾キーにするのは、反対の手か親指の段のキーを押したときだけ
 #define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 30
 #define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 31 32 33 34 35 36 37
@@ -93,19 +93,6 @@
             hold-trigger-key-positions = <KEYS_R THUMBS>;
             hold-trigger-on-release;
         };
-        // G：長押しで Lower（左手で押さえて、右手で数字を打つ）。判定はホームロウ・モッドと同じ
-        hlt: home_row_layer_tap {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            bindings = <&mo>, <&kp>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <HRM_TAPPING_TERM>;
-            retro-tap;
-            quick-tap-ms = <175>;
-            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
-            hold-trigger-key-positions = <KEYS_R THUMBS>;
-            hold-trigger-on-release;
-        };
         // Lower の D・F：押さえている間は修飾キー（D は ⇧、F は ⌘）、短く押すと前のタブへ・次のタブへ
         // Lower では D・F がホームロウ・モッドにならないので、D を押さえて O・P（9・0）で ( )、F を押さえて数字で ⌘＋数字を打てるように
         lower_mod: lower_mod {
@@ -129,18 +116,6 @@
             hold-trigger-key-positions = <KEYS_L THUMBS>;
             hold-trigger-on-release;
         };
-        // M 用：短く押すと ctrl_m_enter（⌃ と一緒なら Enter）。使うときは &hmr_m RGUI 0
-hmr_m: home_row_mod_right_m {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            bindings = <&kp>, <&ctrl_m_enter>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <HRM_TAPPING_TERM>;
-            quick-tap-ms = <175>;
-            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
-            hold-trigger-key-positions = <KEYS_L THUMBS>;
-            hold-trigger-on-release;
-        };
         // 右手のホームロウ・モッドの retro-tap 版：⇧ が押されているときだけ使う（下の HRM_MORPH）
         hmr_rt: home_row_mod_right_retro {
             compatible = "zmk,behavior-hold-tap";
@@ -154,30 +129,17 @@ hmr_m: home_row_mod_right_m {
             hold-trigger-key-positions = <KEYS_L THUMBS>;
             hold-trigger-on-release;
         };
-        // M 用：短く押すと ctrl_m_enter（⌃ と一緒なら Enter）。使うときは &hmr_m_rt RGUI 0
-hmr_m_rt: home_row_mod_right_m_retro {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            bindings = <&kp>, <&ctrl_m_enter>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <HRM_TAPPING_TERM>;
-            retro-tap;
-            quick-tap-ms = <175>;
-            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
-            hold-trigger-key-positions = <KEYS_L THUMBS>;
-            hold-trigger-on-release;
-        };
 
-        // ⇧ 以外のボトムロウ・モッド（Z X V / M . /）：⇧ が押されていなければ普通版、押されていれば retro-tap 版を使う
+        // ⇧ 以外のホームロウ・モッド（A S G / H L ;）：⇧ が押されていなければ普通版、押されていれば retro-tap 版を使う
         // - 長押しだけして離したら何も入らない（普通版）
-        // - ⇧（C・,）を押しながらゆっくり押しても大文字が入る（retro-tap 版）。⇧ は外さずにそのまま送る
+        // - ⇧（D・K）を押しながらゆっくり押しても大文字が入る（retro-tap 版）。⇧ は外さずにそのまま送る
         // - どちらの版でも、ほかのキーと組み合わせれば修飾キーになる（⌘＋⇧＋T などは押す順番を問わない）
-        hm_z:     hm_z     { HRM_MORPH(&hml LCTRL Z,     &hml_rt LCTRL Z) };
-        hm_x:     hm_x     { HRM_MORPH(&hml LALT X,      &hml_rt LALT X) };
-        hm_v:     hm_v     { HRM_MORPH(&hml LGUI V,      &hml_rt LGUI V) };
-        hm_m:     hm_m     { HRM_MORPH(&hmr_m RGUI 0,    &hmr_m_rt RGUI 0) };
-        hm_dot:   hm_dot   { HRM_MORPH(&hmr RALT DOT,    &hmr_rt RALT DOT) };
-        hm_slash: hm_slash { HRM_MORPH(&hmr RCTRL FSLH,  &hmr_rt RCTRL FSLH) };
+        hm_a:    hm_a    { HRM_MORPH(&hml LCTRL A,    &hml_rt LCTRL A) };
+        hm_s:    hm_s    { HRM_MORPH(&hml LALT S,     &hml_rt LALT S) };
+        hm_g:    hm_g    { HRM_MORPH(&hml LGUI G,     &hml_rt LGUI G) };
+        hm_h:    hm_h    { HRM_MORPH(&hmr RGUI H,     &hmr_rt RGUI H) };
+        hm_l:    hm_l    { HRM_MORPH(&hmr RALT L,     &hmr_rt RALT L) };
+        hm_semi: hm_semi { HRM_MORPH(&hmr RCTRL SEMI, &hmr_rt RCTRL SEMI) };
         // M：Ctrl を押しているときだけ Enter を送る（Ctrl は外して送る）
         ctrl_m_enter: ctrl_m_enter {
             compatible = "zmk,behavior-mod-morph";
@@ -575,7 +537,9 @@ hmr_m_rt: home_row_mod_right_m_retro {
     combos {
         compatible = "zmk,combos";
 
-        // D＋F で英数、J＋K でかな。押す時間の差が 100ms 以内なら同時押し（修飾キーは下の段なので、ホームの同時押しとぶつからない）
+        // D＋/ の同時押しで ?（D の ⇧ が間に合わず「d・」になるのを防ぐため）
+        // D＋F で英数、J＋K でかな。押す時間の差が 100ms 以内なら同時押し
+        // ⌘ は G・H にあるので、同じ手で修飾キーを重ねる（D＋G で ⇧⌘ など）のとぶつからない
         combo_eisu {
             bindings = <&kp LANG2>;
             key-positions = <15 16>;
@@ -589,16 +553,14 @@ hmr_m_rt: home_row_mod_right_m_retro {
             layers = <BASE>;
         };
 
-        // C＋/ の同時押しで ?（C の ⇧ が間に合わず「c・」になるのを防ぐため）
         combo_question {
             bindings = <&kp QMARK>;
-            key-positions = <27 36>;
-            // 押す時間の差がこれ以内なら同時押しとみなす（C の長押し判定 250 より長くする）
-            // C を短く押して離せばすぐ c が出るので、普段の打鍵は遅くならない
+            key-positions = <15 36>;
+            // 押す時間の差がこれ以内なら同時押しとみなす（120 では「で？」と続けて打つと間に合わないことが多かったので、D の長押し判定 250 より長くした）
+            // D を短く押して離せばすぐ d が出るので、普段の打鍵は遅くならない
             timeout-ms = <300>;
             layers = <BASE>;
         };
-
 
         // 長巻の同時押し（tools/nagamaki/gen_nagamaki.py で作る。手で直さない）
         // >>> NAGAMAKI-COMBOS
@@ -785,8 +747,8 @@ hmr_m_rt: home_row_mod_right_m_retro {
             display-name = "Base";
             bindings = <
 &kp ESC               &kp Q                 &kp W                 &kp E                 &kp R                 &kp T                 &kp Y                 &kp U                 &kp I                 &kp O                 &kp P                 &kp BSLH
-&mt LCTRL TAB         &kp A                 &kp S                 &kp D                 &kp F                 &hlt LOWER G              &kp H                 &kp J                 &kp K                 &kp L                 &kp SEMI              &kp MINUS
-&kp LSHFT             &hm_z                 &hm_x                 &hml LSHFT C          &hm_v                 &kp B                 &kp C_MUTE            &none                 &kp N                 &hm_m                 &hmr RSHFT COMMA      &hm_dot               &hm_slash             &kp RSHFT
+&mt LCTRL TAB         &hm_a                 &hm_s                 &hml LSHFT D          &kp F                 &hm_g                 &hm_h                 &kp J                 &hmr RSHFT K          &hm_l                 &hm_semi              &kp MINUS
+&kp LSHFT             &kp Z                 &kp X                 &kp C                 &kp V                 &kp B                 &kp C_MUTE            &none                 &kp N                 &ctrl_m_enter         &kp COMMA             &kp DOT               &kp FSLH              &kp RSHFT
 &kp LALT              &kp LALT              &ng_on                &kp LGUI              &lt LOWER LANG2       &kp SPACE             &kp RET               &lt RAISE LANG1           &kp TAB               &kp LC(LS(LG(N4)))    &kp RALT              &hyper_eisu
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_enc>;
