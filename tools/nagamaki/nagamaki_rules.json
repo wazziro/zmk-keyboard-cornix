@@ -1,0 +1,8317 @@
+[
+ {
+  "keys": [
+   "w",
+   "n"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w",
+   "n"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w",
+   "m"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w",
+   "m"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w",
+   "comma"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w",
+   "comma"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "n"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "n"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "m"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "m"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "comma"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "comma"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "n"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "n"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "m"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "m"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "comma"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "comma"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 60,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w",
+   "n"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "k",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w",
+   "m"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "k",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w",
+   "comma"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "k",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "n"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "m"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "comma"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "n"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "m"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "comma"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "a",
+   "n"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "n",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "a",
+   "m"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "n",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "a",
+   "comma"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "n",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "x",
+   "n"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "m",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "x",
+   "m"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "m",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "x",
+   "comma"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "m",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "u",
+   "n"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "u",
+   "m"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "u",
+   "comma"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "e",
+   "n"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "e",
+   "m"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "e",
+   "comma"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "q",
+   "j"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w",
+   "j"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "e",
+   "j"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "j"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "t",
+   "j"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "a",
+   "j"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "s",
+   "j"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "f",
+   "j"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "g",
+   "j"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "j"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "y",
+   "f"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "u",
+   "f"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "o",
+   "f"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "p",
+   "f"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "h",
+   "f"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "l",
+   "f"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "semicolon",
+   "f"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "n",
+   "f"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "m",
+   "f"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "period",
+   "f"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b",
+   "y"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b",
+   "period"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b",
+   "p"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b",
+   "m"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b",
+   "n"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": 50,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "y"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "mandatory",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "y"
+  ],
+  "planes": [
+   "n2_d",
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "period"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "mandatory",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "period"
+  ],
+  "planes": [
+   "n2_d",
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "p"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "mandatory",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "p"
+  ],
+  "planes": [
+   "n2_d",
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "m"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "mandatory",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "m"
+  ],
+  "planes": [
+   "n2_d",
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "n"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "mandatory",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "n"
+  ],
+  "planes": [
+   "n2_d",
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "p",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "i"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "mandatory",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "i",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "i"
+  ],
+  "planes": [
+   "n2_d",
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "i",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "l"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "mandatory",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "i",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "l"
+  ],
+  "planes": [
+   "n2_d",
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "i",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "comma"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "mandatory",
+  "out": [
+   [
+    "v",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "comma"
+  ],
+  "planes": [
+   "n2_d",
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "v",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "z"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "mandatory",
+  "out": [
+   [
+    "u",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "z"
+  ],
+  "planes": [
+   "n2_k",
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "u",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "x"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "mandatory",
+  "out": [
+   [
+    "u",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "x"
+  ],
+  "planes": [
+   "n2_k",
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "u",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "c"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "mandatory",
+  "out": [
+   [
+    "u",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "c"
+  ],
+  "planes": [
+   "n2_k",
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "u",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "mandatory",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b"
+  ],
+  "planes": [
+   "n2_k",
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "q"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "q"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "e"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "e"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "t"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "t"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "y"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "y"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "u"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "u"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "i"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "e",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "i"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "e",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "o"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "o"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "p"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "p"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "a"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "a"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "s"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "s"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "f"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "f"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "g"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "g"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "h"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "h"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "l"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "l"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "j"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "j"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "semicolon"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "semicolon"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "z"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "z"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "x"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "x"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "c"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "c"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "n"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "n"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "m"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "m"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "comma"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "i",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "comma"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "i",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "period"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "period"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "slash"
+  ],
+  "planes": [],
+  "shift": "mandatory",
+  "out": [
+   [
+    "slash",
+    [
+     "left_shift"
+    ]
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "slash"
+  ],
+  "planes": [
+   "n2_sp"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "slash",
+    [
+     "left_shift"
+    ]
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "q",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "q",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "q",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "w",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "e",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "e",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "e",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "r",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "t",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "t",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "t",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "y",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "y",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "y",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "u",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "u",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "u",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "i",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "e",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "i",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "e",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "i",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "e",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "o",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "o",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "o",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "p",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "p",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "p",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "a",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "a",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "a",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "z",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "s",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "s",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "s",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "f",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "f",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "f",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "g",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "g",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "g",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "h",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "h",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "h",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "l",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "l",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "l",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "g",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "j",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "j",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "j",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "e",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "semicolon",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "semicolon",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "semicolon",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "z",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "z",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "z",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "x",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "x",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "x",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "c",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "c",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "c",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "v",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "d",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "b",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "n",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "n",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "n",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "m",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "m",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "m",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "comma",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "i",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "comma",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "i",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "comma",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "i",
+    []
+   ],
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "period",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "period",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "period",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "b",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "slash",
+   "left_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "slash",
+    [
+     "left_shift"
+    ]
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "slash",
+   "right_shift"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "slash",
+    [
+     "left_shift"
+    ]
+   ]
+  ],
+  "set": [],
+  "order": "strict",
+  "threshold": 70,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "slash",
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "slash",
+    [
+     "left_shift"
+    ]
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 60,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "q"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "q",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "s"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "k",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "s",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "k",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "e"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "e",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "r"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "m",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "m",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "t"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "t",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "y"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "w",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "y",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "w",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "u"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "u",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "i"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "w",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "i",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "w",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "o"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "o",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "p"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "p",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "f",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "a"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "a",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "w"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "f"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "f",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "g"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "period",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "g",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "period",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "h"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "m",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "h",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "m",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "l"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "k",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "l",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "k",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "j"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "n",
+    []
+   ],
+   [
+    "n",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "j",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "n",
+    []
+   ],
+   [
+    "n",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "semicolon"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "semicolon",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "z"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "z",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "x"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "x",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "c"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "c",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "v"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "b"
+  ],
+  "planes": [
+   "n2_k"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b",
+   "k"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "n"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "n",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "m"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "m",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "comma"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "comma",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "period"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "n",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "period",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "n",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "slash"
+  ],
+  "planes": [
+   "n2_d"
+  ],
+  "shift": "none",
+  "out": [
+   [
+    "n",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "slash",
+   "d"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "n",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "strict",
+  "threshold": 65,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "spacebar"
+  ],
+  "planes": [],
+  "shift": "optional",
+  "out": [],
+  "set": [
+   {
+    "name": "n2_sp",
+    "value": 1
+   }
+  ],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": [
+   {
+    "key_code": "spacebar"
+   }
+  ],
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_sp",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "d"
+  ],
+  "planes": [],
+  "shift": "optional",
+  "out": [],
+  "set": [
+   {
+    "name": "n2_d",
+    "value": 1
+   }
+  ],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_d",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "k"
+  ],
+  "planes": [],
+  "shift": "optional",
+  "out": [],
+  "set": [
+   {
+    "name": "n2_k",
+    "value": 1
+   }
+  ],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": [
+   {
+    "set_variable": {
+     "name": "n2_k",
+     "value": 0
+    }
+   }
+  ]
+ },
+ {
+  "keys": [
+   "q"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "n",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "w"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "k",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "e"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "r"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "t"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "x",
+    []
+   ],
+   [
+    "t",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "y"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "h",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "u"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "i"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "o"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "s",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "p"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "comma",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "a"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "n",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "s"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "n",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "f"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "k",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "g"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "h"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "k",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "j"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "l"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "semicolon"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "z"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "r",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "x"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "m",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "c"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "y",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "v"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "t",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "b"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "y",
+    []
+   ],
+   [
+    "a",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "n"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "h",
+    []
+   ],
+   [
+    "o",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "m"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "h",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "comma"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "m",
+    []
+   ],
+   [
+    "u",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "period"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "h",
+    []
+   ],
+   [
+    "i",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ },
+ {
+  "keys": [
+   "slash"
+  ],
+  "planes": [],
+  "shift": "none",
+  "out": [
+   [
+    "m",
+    []
+   ],
+   [
+    "e",
+    []
+   ]
+  ],
+  "set": [],
+  "order": "insensitive",
+  "threshold": null,
+  "alone": null,
+  "after_up": null
+ }
+]

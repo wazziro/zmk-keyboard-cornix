@@ -12,6 +12,22 @@
 // 長押しの判定時間（Vial の Tapping term と同じ）
 #define TAPPING_TERM 250
 
+// レイヤー番号（keymap の並びと同じ順）。長巻モードのレイヤーは Lower・Raise より下に置く
+// （Lower・Raise に入ったとき、長巻の割り当てに隠されず数字や記号が出るように）
+#define BASE 0
+#define NG 1
+#define NG_SP 2
+#define NG_D 3
+#define NG_K 4
+#define NG_DSP 5
+#define NG_KSP 6
+#define NG_PLAIN 7
+#define LOWER 8
+#define RAISE 9
+#define ADJUST 10
+// 長巻のかなを送るマクロで、1キーを押している時間
+#define NG_TAP_MS 8
+
 // 短く押すと Tab、長押しで Ctrl
 // 押している間にほかのキーを押したら、すぐ Ctrl と判定する（Ctrl+H を素早く打っても Tab にならないように）
 &mt {
@@ -35,6 +51,14 @@
 #define HRM_TAPPING_TERM 250
 // 直前の打鍵からこの時間内に押したら必ず文字にする（文章を打っている途中で修飾キーにならないように）
 #define HRM_PRIOR_IDLE 150
+// ⇧ が押されているかで、ホームロウ・モッドの普通版と retro-tap 版を切り替える（⇧ は外さずに送る）
+#define SHIFTS (MOD_LSFT|MOD_RSFT)
+#define HRM_MORPH(normal, shifted) \
+    compatible = "zmk,behavior-mod-morph"; \
+    #binding-cells = <0>; \
+    bindings = <normal>, <shifted>; \
+    mods = <SHIFTS>; \
+    keep-mods = <SHIFTS>;
 
 / {
     behaviors {
@@ -47,12 +71,24 @@
             bindings = <&kp>, <&kp>;
             flavor = "tap-preferred";
             tapping-term-ms = <HRM_TAPPING_TERM>;
-            // 長く押しても、ほかのキーを押さずに離したら文字にする（K の Shift を押しながらゆっくり S を打っても大文字の S になるように）
-            retro-tap;
             quick-tap-ms = <175>;
             require-prior-idle-ms = <HRM_PRIOR_IDLE>;
             hold-trigger-key-positions = <KEYS_R THUMBS>;
             // 同じ手の判定はキーを離すときにする（同じ手のホームロウ・モッドを重ねて ⌘⇧ などにできるように）
+            hold-trigger-on-release;
+        };
+        // 左手のホームロウ・モッドの retro-tap 版：⇧ が押されているときだけ使う（下の HRM_MORPH）
+        // 長く押しても、ほかのキーを押さずに離したら文字にする（⇧ を押しながらゆっくり押しても大文字が入るように）
+        hml_rt: home_row_mod_left_retro {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <HRM_TAPPING_TERM>;
+            retro-tap;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
+            hold-trigger-key-positions = <KEYS_R THUMBS>;
             hold-trigger-on-release;
         };
         // G：長押しで Lower（左手で押さえて、右手で数字を打つ）。判定はホームロウ・モッドと同じ
@@ -68,6 +104,15 @@
             hold-trigger-key-positions = <KEYS_R THUMBS>;
             hold-trigger-on-release;
         };
+        // Lower の D・F：押さえている間は修飾キー（D は ⇧、F は ⌘）、短く押すと前のタブへ・次のタブへ
+        // Lower では D・F がホームロウ・モッドにならないので、D を押さえて O・P（9・0）で ( )、F を押さえて数字で ⌘＋数字を打てるように
+        lower_mod: lower_mod {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+        };
         // 右手のホームロウ・モッド
         // 左右の速い打鍵（lt など）で誤って修飾キーにならないよう、押し続けた時間だけで判定する
         // ほかのキーを押して離しても、HRM_TAPPING_TERM まで押していなければ文字にする
@@ -77,13 +122,35 @@
             bindings = <&kp>, <&kp>;
             flavor = "tap-preferred";
             tapping-term-ms = <HRM_TAPPING_TERM>;
-            // 長く押しても、ほかのキーを押さずに離したら文字にする（D の Shift を押しながらゆっくり L を打っても大文字の L になるように）
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+            hold-trigger-on-release;
+        };
+        // 右手のホームロウ・モッドの retro-tap 版：⇧ が押されているときだけ使う（下の HRM_MORPH）
+        hmr_rt: home_row_mod_right_retro {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <HRM_TAPPING_TERM>;
             retro-tap;
             quick-tap-ms = <175>;
             require-prior-idle-ms = <HRM_PRIOR_IDLE>;
             hold-trigger-key-positions = <KEYS_L THUMBS>;
             hold-trigger-on-release;
         };
+
+        // ⇧ 以外のホームロウ・モッド（A S F / J L ;）：⇧ が押されていなければ普通版、押されていれば retro-tap 版を使う
+        // - 長押しだけして離したら何も入らない（普通版）
+        // - ⇧（D・K）を押しながらゆっくり押しても大文字が入る（retro-tap 版）。⇧ は外さずにそのまま送る
+        // - どちらの版でも、ほかのキーと組み合わせれば修飾キーになる（⌘＋⇧＋T などは押す順番を問わない）
+        hm_a:    hm_a    { HRM_MORPH(&hml LCTRL A,    &hml_rt LCTRL A) };
+        hm_s:    hm_s    { HRM_MORPH(&hml LALT S,     &hml_rt LALT S) };
+        hm_f:    hm_f    { HRM_MORPH(&hml LGUI F,     &hml_rt LGUI F) };
+        hm_j:    hm_j    { HRM_MORPH(&hmr RGUI J,     &hmr_rt RGUI J) };
+        hm_l:    hm_l    { HRM_MORPH(&hmr RALT L,     &hmr_rt RALT L) };
+        hm_semi: hm_semi { HRM_MORPH(&hmr RCTRL SEMI, &hmr_rt RCTRL SEMI) };
         // M：Ctrl を押しているときだけ Enter を送る（Ctrl は外して送る）
         ctrl_m_enter: ctrl_m_enter {
             compatible = "zmk,behavior-mod-morph";
@@ -108,6 +175,369 @@
         };
 
         // 右ノブ：回すとスクロール
+        // ---- 長巻モード（長巻式 v2.4 を Karabiner から移したもの）----
+        // 左手の親指（英数の2つ外側）で入る：かな（日本語モード）を送って長巻のレイヤーへ
+        // F18・F19 は Karabiner への合図（F18 で通常ローマ字、F19 で AZIK のプロファイルに切り替わる）
+        ng_on: ng_on {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&macro_tap &kp LANG1 &kp F18 &to NG>;
+        };
+        // 同じキーで抜ける：英数を送って普段のレイヤーへ
+        ng_off: ng_off {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&macro_tap &kp LANG2 &kp F19 &to BASE>;
+        };
+        ng_off_p: ng_off_p {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&macro_tap &kp LANG2 &kp F19 &to BASE>;
+        };
+        // 長巻モードの英数キー：短く押すと抜ける、長押しで Lower
+        ng_off_lt: ng_off_lt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&ng_off_p>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <TAPPING_TERM>;
+        };
+        // 長巻モードの Space：短く押すと Space（変換）、押さえている間は Space の面
+        ng_space: ng_space {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&kp>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <300>;
+        };
+        // 長巻モードの ⌘・⌃・⌥：押している間は普通の文字のレイヤーにして、ショートカットが効くように
+        ng_gui: ng_gui {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            bindings = <&macro_press &mo NG_PLAIN &kp LGUI>, <&macro_pause_for_release>, <&macro_release &mo NG_PLAIN &kp LGUI>;
+        };
+        ng_alt: ng_alt {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            bindings = <&macro_press &mo NG_PLAIN &kp LALT>, <&macro_pause_for_release>, <&macro_release &mo NG_PLAIN &kp LALT>;
+        };
+        ng_ctrl_p: ng_ctrl_p {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <0>;
+            bindings = <&macro_press &mo NG_PLAIN &kp LCTRL>, <&macro_pause_for_release>, <&macro_release &mo NG_PLAIN &kp LCTRL>;
+        };
+        // 長巻モードの Tab：短く押すと Tab、長押しで Ctrl（Ctrl＋H などが効くように）
+        ng_ctrl_tap: ng_ctrl_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&ng_ctrl_p>, <&kp>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <TAPPING_TERM>;
+        };
+        // 長巻モードの Hyper：長巻モードを抜けてから、いつもの Hyper（英数＋⌃⌥⌘）
+        ng_hyper: ng_hyper {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&macro_tap &to BASE &kp LANG2 &kp F19>, <&macro_press &kp LC(LA(LGUI))>, <&macro_pause_for_release>, <&macro_release &kp LC(LA(LGUI))>;
+        };
+        // 長巻のかな・Shift 面・同時押しの出力（tools/nagamaki/gen_nagamaki.py で作る。手で直さない）
+        // >>> NAGAMAKI-BEHAVIORS
+        ng_a: ng_a { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp A>; };
+        ng_ba: ng_ba { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp A>; };
+        ng_be: ng_be { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp E>; };
+        ng_bi: ng_bi { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp I>; };
+        ng_bo: ng_bo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp O>; };
+        ng_bu: ng_bu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp U>; };
+        ng_cm: ng_cm { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp COMMA>; };
+        ng_da: ng_da { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp A>; };
+        ng_de: ng_de { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp E>; };
+        ng_dexi: ng_dexi { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp E &kp X &kp I>; };
+        ng_dexyu: ng_dexyu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp E &kp X &kp Y &kp U>; };
+        ng_di: ng_di { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp I>; };
+        ng_do: ng_do { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp O>; };
+        ng_dt: ng_dt { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp DOT>; };
+        ng_du: ng_du { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp U>; };
+        ng_dya: ng_dya { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp Y &kp A>; };
+        ng_dyo: ng_dyo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp Y &kp O>; };
+        ng_dyu: ng_dyu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp Y &kp U>; };
+        ng_e: ng_e { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp E>; };
+        ng_fa: ng_fa { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp A>; };
+        ng_fe: ng_fe { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp E>; };
+        ng_fi: ng_fi { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp I>; };
+        ng_fo: ng_fo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp O>; };
+        ng_fu: ng_fu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp U>; };
+        ng_ga: ng_ga { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp A>; };
+        ng_ge: ng_ge { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp E>; };
+        ng_gi: ng_gi { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp I>; };
+        ng_go: ng_go { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp O>; };
+        ng_gu: ng_gu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp U>; };
+        ng_gya: ng_gya { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp Y &kp A>; };
+        ng_gyo: ng_gyo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp Y &kp O>; };
+        ng_gyu: ng_gyu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp Y &kp U>; };
+        ng_ha: ng_ha { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp H &kp A>; };
+        ng_he: ng_he { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp H &kp E>; };
+        ng_hi: ng_hi { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp H &kp I>; };
+        ng_ho: ng_ho { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp H &kp O>; };
+        ng_i: ng_i { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp I>; };
+        ng_ka: ng_ka { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp K &kp A>; };
+        ng_ke: ng_ke { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp K &kp E>; };
+        ng_ki: ng_ki { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp K &kp I>; };
+        ng_ko: ng_ko { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp K &kp O>; };
+        ng_ku: ng_ku { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp K &kp U>; };
+        ng_kya: ng_kya { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp K &kp Y &kp A>; };
+        ng_kyo: ng_kyo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp K &kp Y &kp O>; };
+        ng_kyu: ng_kyu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp K &kp Y &kp U>; };
+        ng_ma: ng_ma { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp M &kp A>; };
+        ng_me: ng_me { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp M &kp E>; };
+        ng_mi: ng_mi { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp M &kp I>; };
+        ng_mo: ng_mo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp M &kp O>; };
+        ng_mu: ng_mu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp M &kp U>; };
+        ng_mya: ng_mya { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp M &kp Y &kp A>; };
+        ng_myo: ng_myo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp M &kp Y &kp O>; };
+        ng_myu: ng_myu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp M &kp Y &kp U>; };
+        ng_na: ng_na { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp N &kp A>; };
+        ng_ne: ng_ne { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp N &kp E>; };
+        ng_ni: ng_ni { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp N &kp I>; };
+        ng_nn: ng_nn { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp N &kp N>; };
+        ng_no: ng_no { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp N &kp O>; };
+        ng_nu: ng_nu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp N &kp U>; };
+        ng_nya: ng_nya { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp N &kp Y &kp A>; };
+        ng_nyo: ng_nyo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp N &kp Y &kp O>; };
+        ng_nyu: ng_nyu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp N &kp Y &kp U>; };
+        ng_o: ng_o { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp O>; };
+        ng_pa: ng_pa { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp P &kp A>; };
+        ng_pe: ng_pe { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp P &kp E>; };
+        ng_pi: ng_pi { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp P &kp I>; };
+        ng_po: ng_po { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp P &kp O>; };
+        ng_pu: ng_pu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp P &kp U>; };
+        ng_ra: ng_ra { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp R &kp A>; };
+        ng_re: ng_re { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp R &kp E>; };
+        ng_ri: ng_ri { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp R &kp I>; };
+        ng_ro: ng_ro { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp R &kp O>; };
+        ng_ru: ng_ru { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp R &kp U>; };
+        ng_rya: ng_rya { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp R &kp Y &kp A>; };
+        ng_ryo: ng_ryo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp R &kp Y &kp O>; };
+        ng_ryu: ng_ryu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp R &kp Y &kp U>; };
+        ng_sa: ng_sa { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp A>; };
+        ng_se: ng_se { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp E>; };
+        ng_si: ng_si { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp I>; };
+        ng_sixe: ng_sixe { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp I &kp X &kp E>; };
+        ng_slS: ng_slS { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp LS(FSLH)>; };
+        ng_so: ng_so { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp O>; };
+        ng_su: ng_su { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp U>; };
+        ng_sya: ng_sya { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp Y &kp A>; };
+        ng_syo: ng_syo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp Y &kp O>; };
+        ng_syu: ng_syu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp Y &kp U>; };
+        ng_ta: ng_ta { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp A>; };
+        ng_te: ng_te { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp E>; };
+        ng_texi: ng_texi { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp E &kp X &kp I>; };
+        ng_ti: ng_ti { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp I>; };
+        ng_tixe: ng_tixe { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp I &kp X &kp E>; };
+        ng_to: ng_to { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp O>; };
+        ng_tu: ng_tu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp U>; };
+        ng_tya: ng_tya { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp Y &kp A>; };
+        ng_tyo: ng_tyo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp Y &kp O>; };
+        ng_tyu: ng_tyu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp Y &kp U>; };
+        ng_u: ng_u { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp U>; };
+        ng_uxe: ng_uxe { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp U &kp X &kp E>; };
+        ng_uxi: ng_uxi { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp U &kp X &kp I>; };
+        ng_uxo: ng_uxo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp U &kp X &kp O>; };
+        ng_vu: ng_vu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp V &kp U>; };
+        ng_wa: ng_wa { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp W &kp A>; };
+        ng_wo: ng_wo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp W &kp O>; };
+        ng_xa: ng_xa { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp A>; };
+        ng_xe: ng_xe { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp E>; };
+        ng_xi: ng_xi { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp I>; };
+        ng_xo: ng_xo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp O>; };
+        ng_xtu: ng_xtu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp T &kp U>; };
+        ng_xya: ng_xya { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp Y &kp A>; };
+        ng_xyo: ng_xyo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp Y &kp O>; };
+        ng_xyu: ng_xyu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp Y &kp U>; };
+        ng_ya: ng_ya { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Y &kp A>; };
+        ng_yo: ng_yo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Y &kp O>; };
+        ng_yu: ng_yu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Y &kp U>; };
+        ng_za: ng_za { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp A>; };
+        ng_ze: ng_ze { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp E>; };
+        ng_zi: ng_zi { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp I>; };
+        ng_zixe: ng_zixe { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp I &kp X &kp E>; };
+        ng_zo: ng_zo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp O>; };
+        ng_zu: ng_zu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp U>; };
+        ng_zya: ng_zya { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp Y &kp A>; };
+        ng_zyo: ng_zyo { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp Y &kp O>; };
+        ng_zyu: ng_zyu { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp Y &kp U>; };
+        ngm_a: ngm_a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ni>, <&ng_za>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_b: ngm_b { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ya>, <&ng_fo>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_c: ngm_c { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_yo>, <&ng_fe>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_c_comma_r: ngm_c_comma_r { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_syo>, <&ng_zyo>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_c_comma_v: ngm_c_comma_v { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_tyo>, <&ng_dyo>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_c_comma_w: ngm_c_comma_w { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_kyo>, <&ng_gyo>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_c_m_r: ngm_c_m_r { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_syu>, <&ng_zyu>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_c_m_v: ngm_c_m_v { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_tyu>, <&ng_dyu>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_c_m_w: ngm_c_m_w { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_kyu>, <&ng_gyu>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_c_n_r: ngm_c_n_r { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_sya>, <&ng_zya>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_c_n_v: ngm_c_n_v { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_tya>, <&ng_dya>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_c_n_w: ngm_c_n_w { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_kya>, <&ng_gya>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_comma: ngm_comma { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_mu>, <&ng_sixe>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_d_comma: ngm_d_comma { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_xyo>, <&ng_vu>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_d_i: ngm_d_i { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_wo>, <&ng_tixe>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_d_l: ngm_d_l { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ko>, <&ng_zixe>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_d_m: ngm_d_m { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_xyu>, <&ng_pe>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_d_n: ngm_d_n { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_xya>, <&ng_po>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_d_p: ngm_d_p { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_fu>, <&ng_pu>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_d_period: ngm_d_period { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ne>, <&ng_pi>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_d_y: ngm_d_y { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_wa>, <&ng_pa>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_e: ngm_e { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_te>, <&ng_de>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_f: ngm_f { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ka>, <&ng_ga>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_g: ngm_g { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_to>, <&ng_do>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_h: ngm_h { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ku>, <&ng_gu>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_i: ngm_i { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_i>, <&ng_texi>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_j: ngm_j { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_a>, <&ng_dexi>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_k_b: ngm_k_b { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_yu>, <&ng_dexyu>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_k_c: ngm_k_c { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_xe>, <&ng_uxo>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_k_x: ngm_k_x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_xi>, <&ng_uxi>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_k_z: ngm_k_z { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_xa>, <&ng_uxe>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_l: ngm_l { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_u>, <&ng_go>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_m: ngm_m { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_he>, <&ng_be>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_n: ngm_n { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ho>, <&ng_bo>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_o: ngm_o { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_su>, <&ng_zu>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_p: ngm_p { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_cm>, <&ng_bu>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_period: ngm_period { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_hi>, <&ng_bi>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_q: ngm_q { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_na>, <&ng_ze>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_r: ngm_r { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_si>, <&ng_zi>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_s: ngm_s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_no>, <&ng_ge>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_semicolon: ngm_semicolon { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ru>, <&ng_du>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_slash: ngm_slash { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_me>, <&ng_slS>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_t: ngm_t { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_xtu>, <&ng_zo>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_u: ngm_u { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ta>, <&ng_da>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_v: ngm_v { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ti>, <&ng_di>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_w: ngm_w { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ki>, <&ng_gi>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_x: ngm_x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_mi>, <&ng_fi>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_y: ngm_y { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ha>, <&ng_ba>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngm_z: ngm_z { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ng_ro>, <&ng_fa>; mods = <(MOD_LSFT|MOD_RSFT)>; };
+        ngh_d_comma: ngh_d_comma { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp Y &kp O>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_h: ngh_d_h { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp M &kp A>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_i: ngh_d_i { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp W &kp O>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_j: ngh_d_j { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp N &kp N>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_l: ngh_d_l { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp K &kp O>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_m: ngh_d_m { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp Y &kp U>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_n: ngh_d_n { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp Y &kp A>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_o: ngh_d_o { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp O>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_p: ngh_d_p { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp U>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_period: ngh_d_period { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp N &kp E>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_semicolon: ngh_d_semicolon { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp U>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_slash: ngh_d_slash { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp N &kp U>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_u: ngh_d_u { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp R &kp I>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_d_y: ngh_d_y { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp W &kp A>, <&macro_press &mo 3>, <&macro_pause_for_release>, <&macro_release &mo 3>; };
+        ngh_k_a: ngh_k_a { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp A>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_b: ngh_k_b { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Y &kp U>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_c: ngh_k_c { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp E>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_e: ngh_k_e { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp R &kp A>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_f: ngh_k_f { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp R &kp E>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_g: ngh_k_g { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp DOT>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_q: ngh_k_q { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp E>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_r: ngh_k_r { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp M &kp O>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_s: ngh_k_s { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp K &kp E>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_t: ngh_k_t { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp O>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_v: ngh_k_v { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp O>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_w: ngh_k_w { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp E>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_x: ngh_k_x { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp I>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_k_z: ngh_k_z { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp X &kp A>, <&macro_press &mo 4>, <&macro_pause_for_release>, <&macro_release &mo 4>; };
+        ngh_left_shift_a: ngh_left_shift_a { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp A>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_b: ngh_left_shift_b { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp O>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_c: ngh_left_shift_c { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp E>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_comma: ngh_left_shift_comma { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp I &kp X &kp E>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_e: ngh_left_shift_e { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp E>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_f: ngh_left_shift_f { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp A>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_g: ngh_left_shift_g { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp O>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_h: ngh_left_shift_h { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp U>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_i: ngh_left_shift_i { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp E &kp X &kp I>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_j: ngh_left_shift_j { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp E &kp X &kp I>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_l: ngh_left_shift_l { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp O>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_m: ngh_left_shift_m { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp E>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_n: ngh_left_shift_n { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp O>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_o: ngh_left_shift_o { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp U>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_p: ngh_left_shift_p { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp U>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_period: ngh_left_shift_period { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp I>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_q: ngh_left_shift_q { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp E>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_r: ngh_left_shift_r { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp I>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_s: ngh_left_shift_s { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp E>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_semicolon: ngh_left_shift_semicolon { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp U>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_slash: ngh_left_shift_slash { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp LS(FSLH)>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_t: ngh_left_shift_t { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp O>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_u: ngh_left_shift_u { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp A>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_v: ngh_left_shift_v { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp I>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_w: ngh_left_shift_w { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp I>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_x: ngh_left_shift_x { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp I>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_y: ngh_left_shift_y { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp A>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_left_shift_z: ngh_left_shift_z { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp A>, <&macro_press &kp LSHFT>, <&macro_pause_for_release>, <&macro_release &kp LSHFT>; };
+        ngh_right_shift_a: ngh_right_shift_a { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp A>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_b: ngh_right_shift_b { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp O>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_c: ngh_right_shift_c { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp E>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_comma: ngh_right_shift_comma { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp I &kp X &kp E>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_e: ngh_right_shift_e { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp E>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_f: ngh_right_shift_f { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp A>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_g: ngh_right_shift_g { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp O>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_h: ngh_right_shift_h { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp U>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_i: ngh_right_shift_i { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp E &kp X &kp I>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_j: ngh_right_shift_j { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp E &kp X &kp I>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_l: ngh_right_shift_l { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp O>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_m: ngh_right_shift_m { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp E>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_n: ngh_right_shift_n { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp O>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_o: ngh_right_shift_o { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp U>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_p: ngh_right_shift_p { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp U>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_period: ngh_right_shift_period { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp I>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_q: ngh_right_shift_q { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp E>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_r: ngh_right_shift_r { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp I>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_s: ngh_right_shift_s { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp E>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_semicolon: ngh_right_shift_semicolon { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp U>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_slash: ngh_right_shift_slash { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp LS(FSLH)>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_t: ngh_right_shift_t { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp O>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_u: ngh_right_shift_u { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp A>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_v: ngh_right_shift_v { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp I>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_w: ngh_right_shift_w { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp I>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_x: ngh_right_shift_x { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp I>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_y: ngh_right_shift_y { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp A>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_right_shift_z: ngh_right_shift_z { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp A>, <&macro_press &kp RSHFT>, <&macro_pause_for_release>, <&macro_release &kp RSHFT>; };
+        ngh_spacebar_a: ngh_spacebar_a { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp A>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_b: ngh_spacebar_b { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp O>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_c: ngh_spacebar_c { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp E>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_comma: ngh_spacebar_comma { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp S &kp I &kp X &kp E>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_e: ngh_spacebar_e { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp E>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_f: ngh_spacebar_f { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp A>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_g: ngh_spacebar_g { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp O>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_h: ngh_spacebar_h { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp U>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_i: ngh_spacebar_i { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp T &kp E &kp X &kp I>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_j: ngh_spacebar_j { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp E &kp X &kp I>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_l: ngh_spacebar_l { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp O>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_m: ngh_spacebar_m { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp E>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_n: ngh_spacebar_n { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp O>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_o: ngh_spacebar_o { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp U>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_p: ngh_spacebar_p { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp U>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_period: ngh_spacebar_period { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp I>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_q: ngh_spacebar_q { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp E>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_r: ngh_spacebar_r { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp I>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_s: ngh_spacebar_s { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp E>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_semicolon: ngh_spacebar_semicolon { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp U>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_slash: ngh_spacebar_slash { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp LS(FSLH)>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_t: ngh_spacebar_t { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp Z &kp O>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_u: ngh_spacebar_u { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp A>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_v: ngh_spacebar_v { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp D &kp I>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_w: ngh_spacebar_w { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp G &kp I>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_x: ngh_spacebar_x { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp I>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_y: ngh_spacebar_y { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp B &kp A>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };
+        ngh_spacebar_z: ngh_spacebar_z { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <NG_TAP_MS>; bindings = <&macro_tap &kp F &kp A>, <&macro_press &mo 2>, <&macro_pause_for_release>, <&macro_release &mo 2>; };        // <<< NAGAMAKI-BEHAVIORS
+
         scroll_enc: scroll_encoder {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -122,9 +552,187 @@
         combo_question {
             bindings = <&kp QMARK>;
             key-positions = <15 36>;
-            timeout-ms = <70>;
-            layers = <0>;
+            // 押す時間の差がこれ以内なら同時押しとみなす（70 では間に合わないことが多かったので広げた）
+            timeout-ms = <120>;
+            layers = <BASE>;
         };
+
+        // 長巻の同時押し（tools/nagamaki/gen_nagamaki.py で作る。手で直さない）
+        // >>> NAGAMAKI-COMBOS
+        ngc_a_comma { bindings = <&ng_nyo>; key-positions = <13 34>; timeout-ms = <50>; layers = <1>; };
+        ngc_a_j { bindings = <&ng_za>; key-positions = <13 19>; timeout-ms = <50>; layers = <1>; };
+        ngc_a_m { bindings = <&ng_nyu>; key-positions = <13 33>; timeout-ms = <50>; layers = <1>; };
+        ngc_a_n { bindings = <&ng_nya>; key-positions = <13 32>; timeout-ms = <50>; layers = <1>; };
+        ngc_b_m { bindings = <&ng_pe>; key-positions = <29 33>; timeout-ms = <50>; layers = <1>; };
+        ngc_b_n { bindings = <&ng_po>; key-positions = <29 32>; timeout-ms = <50>; layers = <1>; };
+        ngc_b_p { bindings = <&ng_pu>; key-positions = <29 10>; timeout-ms = <50>; layers = <1>; };
+        ngc_b_period { bindings = <&ng_pi>; key-positions = <29 35>; timeout-ms = <50>; layers = <1>; };
+        ngc_b_y { bindings = <&ng_pa>; key-positions = <29 6>; timeout-ms = <50>; layers = <1>; };
+        ngc_comma_e { bindings = <&ng_ryo>; key-positions = <34 3>; timeout-ms = <50>; layers = <1>; };
+        ngc_comma_r { bindings = <&ngm_c_comma_r>; key-positions = <34 4>; timeout-ms = <60>; layers = <1>; };
+        ngc_sp_comma_r { bindings = <&ng_zyo>; key-positions = <34 4>; timeout-ms = <60>; layers = <2>; };
+        ngc_comma_u { bindings = <&ng_ryo>; key-positions = <34 7>; timeout-ms = <50>; layers = <1>; };
+        ngc_comma_v { bindings = <&ngm_c_comma_v>; key-positions = <34 28>; timeout-ms = <60>; layers = <1>; };
+        ngc_sp_comma_v { bindings = <&ng_dyo>; key-positions = <34 28>; timeout-ms = <60>; layers = <2>; };
+        ngc_comma_w { bindings = <&ngm_c_comma_w>; key-positions = <34 2>; timeout-ms = <60>; layers = <1>; };
+        ngc_sp_comma_w { bindings = <&ng_gyo>; key-positions = <34 2>; timeout-ms = <60>; layers = <2>; };
+        ngc_comma_x { bindings = <&ng_myo>; key-positions = <34 26>; timeout-ms = <50>; layers = <1>; };
+        ngc_e_j { bindings = <&ng_de>; key-positions = <3 19>; timeout-ms = <50>; layers = <1>; };
+        ngc_e_m { bindings = <&ng_ryu>; key-positions = <3 33>; timeout-ms = <50>; layers = <1>; };
+        ngc_e_n { bindings = <&ng_rya>; key-positions = <3 32>; timeout-ms = <50>; layers = <1>; };
+        ngc_f_h { bindings = <&ng_gu>; key-positions = <16 18>; timeout-ms = <50>; layers = <1>; };
+        ngc_f_j { bindings = <&ng_ga>; key-positions = <16 19>; timeout-ms = <50>; layers = <1>; };
+        ngc_f_l { bindings = <&ng_go>; key-positions = <16 21>; timeout-ms = <50>; layers = <1>; };
+        ngc_f_m { bindings = <&ng_be>; key-positions = <16 33>; timeout-ms = <50>; layers = <1>; };
+        ngc_f_n { bindings = <&ng_bo>; key-positions = <16 32>; timeout-ms = <50>; layers = <1>; };
+        ngc_f_o { bindings = <&ng_zu>; key-positions = <16 9>; timeout-ms = <50>; layers = <1>; };
+        ngc_f_p { bindings = <&ng_bu>; key-positions = <16 10>; timeout-ms = <50>; layers = <1>; };
+        ngc_f_period { bindings = <&ng_bi>; key-positions = <16 35>; timeout-ms = <50>; layers = <1>; };
+        ngc_f_semicolon { bindings = <&ng_du>; key-positions = <16 22>; timeout-ms = <50>; layers = <1>; };
+        ngc_f_u { bindings = <&ng_da>; key-positions = <16 7>; timeout-ms = <50>; layers = <1>; };
+        ngc_f_y { bindings = <&ng_ba>; key-positions = <16 6>; timeout-ms = <50>; layers = <1>; };
+        ngc_g_j { bindings = <&ng_do>; key-positions = <17 19>; timeout-ms = <50>; layers = <1>; };
+        ngc_j_q { bindings = <&ng_ze>; key-positions = <19 1>; timeout-ms = <50>; layers = <1>; };
+        ngc_j_r { bindings = <&ng_zi>; key-positions = <19 4>; timeout-ms = <50>; layers = <1>; };
+        ngc_j_s { bindings = <&ng_ge>; key-positions = <19 14>; timeout-ms = <50>; layers = <1>; };
+        ngc_j_t { bindings = <&ng_zo>; key-positions = <19 5>; timeout-ms = <50>; layers = <1>; };
+        ngc_j_v { bindings = <&ng_di>; key-positions = <19 28>; timeout-ms = <50>; layers = <1>; };
+        ngc_j_w { bindings = <&ng_gi>; key-positions = <19 2>; timeout-ms = <50>; layers = <1>; };
+        ngc_m_r { bindings = <&ngm_c_m_r>; key-positions = <33 4>; timeout-ms = <60>; layers = <1>; };
+        ngc_sp_m_r { bindings = <&ng_zyu>; key-positions = <33 4>; timeout-ms = <60>; layers = <2>; };
+        ngc_m_u { bindings = <&ng_ryu>; key-positions = <33 7>; timeout-ms = <50>; layers = <1>; };
+        ngc_m_v { bindings = <&ngm_c_m_v>; key-positions = <33 28>; timeout-ms = <60>; layers = <1>; };
+        ngc_sp_m_v { bindings = <&ng_dyu>; key-positions = <33 28>; timeout-ms = <60>; layers = <2>; };
+        ngc_m_w { bindings = <&ngm_c_m_w>; key-positions = <33 2>; timeout-ms = <60>; layers = <1>; };
+        ngc_sp_m_w { bindings = <&ng_gyu>; key-positions = <33 2>; timeout-ms = <60>; layers = <2>; };
+        ngc_m_x { bindings = <&ng_myu>; key-positions = <33 26>; timeout-ms = <50>; layers = <1>; };
+        ngc_n_r { bindings = <&ngm_c_n_r>; key-positions = <32 4>; timeout-ms = <60>; layers = <1>; };
+        ngc_sp_n_r { bindings = <&ng_zya>; key-positions = <32 4>; timeout-ms = <60>; layers = <2>; };
+        ngc_n_u { bindings = <&ng_rya>; key-positions = <32 7>; timeout-ms = <50>; layers = <1>; };
+        ngc_n_v { bindings = <&ngm_c_n_v>; key-positions = <32 28>; timeout-ms = <60>; layers = <1>; };
+        ngc_sp_n_v { bindings = <&ng_dya>; key-positions = <32 28>; timeout-ms = <60>; layers = <2>; };
+        ngc_n_w { bindings = <&ngm_c_n_w>; key-positions = <32 2>; timeout-ms = <60>; layers = <1>; };
+        ngc_sp_n_w { bindings = <&ng_gya>; key-positions = <32 2>; timeout-ms = <60>; layers = <2>; };
+        ngc_n_x { bindings = <&ng_mya>; key-positions = <32 26>; timeout-ms = <50>; layers = <1>; };
+        ngs_left_shift_q { bindings = <&ngh_left_shift_q>; key-positions = <1 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_q { bindings = <&ngh_right_shift_q>; key-positions = <1 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_q { bindings = <&ngh_spacebar_q>; key-positions = <1 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_w { bindings = <&ngh_left_shift_w>; key-positions = <2 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_w { bindings = <&ngh_right_shift_w>; key-positions = <2 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_w { bindings = <&ngh_spacebar_w>; key-positions = <2 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_e { bindings = <&ngh_left_shift_e>; key-positions = <3 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_e { bindings = <&ngh_right_shift_e>; key-positions = <3 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_e { bindings = <&ngh_spacebar_e>; key-positions = <3 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_r { bindings = <&ngh_left_shift_r>; key-positions = <4 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_r { bindings = <&ngh_right_shift_r>; key-positions = <4 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_r { bindings = <&ngh_spacebar_r>; key-positions = <4 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_t { bindings = <&ngh_left_shift_t>; key-positions = <5 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_t { bindings = <&ngh_right_shift_t>; key-positions = <5 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_t { bindings = <&ngh_spacebar_t>; key-positions = <5 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_y { bindings = <&ngh_left_shift_y>; key-positions = <6 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_y { bindings = <&ngh_right_shift_y>; key-positions = <6 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_y { bindings = <&ngh_spacebar_y>; key-positions = <6 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_u { bindings = <&ngh_left_shift_u>; key-positions = <7 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_u { bindings = <&ngh_right_shift_u>; key-positions = <7 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_u { bindings = <&ngh_spacebar_u>; key-positions = <7 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_i { bindings = <&ngh_left_shift_i>; key-positions = <8 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_i { bindings = <&ngh_right_shift_i>; key-positions = <8 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_i { bindings = <&ngh_spacebar_i>; key-positions = <8 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_o { bindings = <&ngh_left_shift_o>; key-positions = <9 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_o { bindings = <&ngh_right_shift_o>; key-positions = <9 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_o { bindings = <&ngh_spacebar_o>; key-positions = <9 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_p { bindings = <&ngh_left_shift_p>; key-positions = <10 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_p { bindings = <&ngh_right_shift_p>; key-positions = <10 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_p { bindings = <&ngh_spacebar_p>; key-positions = <10 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_a { bindings = <&ngh_left_shift_a>; key-positions = <13 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_a { bindings = <&ngh_right_shift_a>; key-positions = <13 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_a { bindings = <&ngh_spacebar_a>; key-positions = <13 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_s { bindings = <&ngh_left_shift_s>; key-positions = <14 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_s { bindings = <&ngh_right_shift_s>; key-positions = <14 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_s { bindings = <&ngh_spacebar_s>; key-positions = <14 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_f { bindings = <&ngh_left_shift_f>; key-positions = <16 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_f { bindings = <&ngh_right_shift_f>; key-positions = <16 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_f { bindings = <&ngh_spacebar_f>; key-positions = <16 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_g { bindings = <&ngh_left_shift_g>; key-positions = <17 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_g { bindings = <&ngh_right_shift_g>; key-positions = <17 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_g { bindings = <&ngh_spacebar_g>; key-positions = <17 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_h { bindings = <&ngh_left_shift_h>; key-positions = <18 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_h { bindings = <&ngh_right_shift_h>; key-positions = <18 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_h { bindings = <&ngh_spacebar_h>; key-positions = <18 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_l { bindings = <&ngh_left_shift_l>; key-positions = <21 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_l { bindings = <&ngh_right_shift_l>; key-positions = <21 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_l { bindings = <&ngh_spacebar_l>; key-positions = <21 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_j { bindings = <&ngh_left_shift_j>; key-positions = <19 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_j { bindings = <&ngh_right_shift_j>; key-positions = <19 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_j { bindings = <&ngh_spacebar_j>; key-positions = <19 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_semicolon { bindings = <&ngh_left_shift_semicolon>; key-positions = <22 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_semicolon { bindings = <&ngh_right_shift_semicolon>; key-positions = <22 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_semicolon { bindings = <&ngh_spacebar_semicolon>; key-positions = <22 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_z { bindings = <&ngh_left_shift_z>; key-positions = <25 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_z { bindings = <&ngh_right_shift_z>; key-positions = <25 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_z { bindings = <&ngh_spacebar_z>; key-positions = <25 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_x { bindings = <&ngh_left_shift_x>; key-positions = <26 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_x { bindings = <&ngh_right_shift_x>; key-positions = <26 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_x { bindings = <&ngh_spacebar_x>; key-positions = <26 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_c { bindings = <&ngh_left_shift_c>; key-positions = <27 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_c { bindings = <&ngh_right_shift_c>; key-positions = <27 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_c { bindings = <&ngh_spacebar_c>; key-positions = <27 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_v { bindings = <&ngh_left_shift_v>; key-positions = <28 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_v { bindings = <&ngh_right_shift_v>; key-positions = <28 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_v { bindings = <&ngh_spacebar_v>; key-positions = <28 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_b { bindings = <&ngh_left_shift_b>; key-positions = <29 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_b { bindings = <&ngh_right_shift_b>; key-positions = <29 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_b { bindings = <&ngh_spacebar_b>; key-positions = <29 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_n { bindings = <&ngh_left_shift_n>; key-positions = <32 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_n { bindings = <&ngh_right_shift_n>; key-positions = <32 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_n { bindings = <&ngh_spacebar_n>; key-positions = <32 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_m { bindings = <&ngh_left_shift_m>; key-positions = <33 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_m { bindings = <&ngh_right_shift_m>; key-positions = <33 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_m { bindings = <&ngh_spacebar_m>; key-positions = <33 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_comma { bindings = <&ngh_left_shift_comma>; key-positions = <34 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_comma { bindings = <&ngh_right_shift_comma>; key-positions = <34 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_comma { bindings = <&ngh_spacebar_comma>; key-positions = <34 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_period { bindings = <&ngh_left_shift_period>; key-positions = <35 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_period { bindings = <&ngh_right_shift_period>; key-positions = <35 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_period { bindings = <&ngh_spacebar_period>; key-positions = <35 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_left_shift_slash { bindings = <&ngh_left_shift_slash>; key-positions = <36 24>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_right_shift_slash { bindings = <&ngh_right_shift_slash>; key-positions = <36 37>; timeout-ms = <70>; layers = <1>; slow-release; };
+        ngs_spacebar_slash { bindings = <&ngh_spacebar_slash>; key-positions = <36 43>; timeout-ms = <60>; layers = <1>; slow-release; };
+        ngs_k_q { bindings = <&ngh_k_q>; key-positions = <1 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_s { bindings = <&ngh_k_s>; key-positions = <14 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_e { bindings = <&ngh_k_e>; key-positions = <3 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_r { bindings = <&ngh_k_r>; key-positions = <4 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_t { bindings = <&ngh_k_t>; key-positions = <5 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_y { bindings = <&ngh_d_y>; key-positions = <6 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_u { bindings = <&ngh_d_u>; key-positions = <7 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_i { bindings = <&ngh_d_i>; key-positions = <8 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_o { bindings = <&ngh_d_o>; key-positions = <9 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_p { bindings = <&ngh_d_p>; key-positions = <10 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_a { bindings = <&ngh_k_a>; key-positions = <13 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_w { bindings = <&ngh_k_w>; key-positions = <2 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_f { bindings = <&ngh_k_f>; key-positions = <16 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_g { bindings = <&ngh_k_g>; key-positions = <17 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_h { bindings = <&ngh_d_h>; key-positions = <18 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_l { bindings = <&ngh_d_l>; key-positions = <21 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_j { bindings = <&ngh_d_j>; key-positions = <19 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_semicolon { bindings = <&ngh_d_semicolon>; key-positions = <22 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_z { bindings = <&ngh_k_z>; key-positions = <25 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_x { bindings = <&ngh_k_x>; key-positions = <26 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_c { bindings = <&ngh_k_c>; key-positions = <27 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_v { bindings = <&ngh_k_v>; key-positions = <28 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_k_b { bindings = <&ngh_k_b>; key-positions = <29 20>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_n { bindings = <&ngh_d_n>; key-positions = <32 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_m { bindings = <&ngh_d_m>; key-positions = <33 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_comma { bindings = <&ngh_d_comma>; key-positions = <34 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_period { bindings = <&ngh_d_period>; key-positions = <35 15>; timeout-ms = <65>; layers = <1>; slow-release; };
+        ngs_d_slash { bindings = <&ngh_d_slash>; key-positions = <36 15>; timeout-ms = <65>; layers = <1>; slow-release; };        // <<< NAGAMAKI-COMBOS
+    };
+
+    // D・K と Space を両方押さえているときの面
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        ng_dsp { if-layers = <NG_SP NG_D>; then-layer = <NG_DSP>; };
+        ng_ksp { if-layers = <NG_SP NG_K>; then-layer = <NG_KSP>; };
     };
 
     keymap {
@@ -134,20 +742,86 @@
             display-name = "Base";
             bindings = <
 &kp ESC               &kp Q                 &kp W                 &kp E                 &kp R                 &kp T                 &kp Y                 &kp U                 &kp I                 &kp O                 &kp P                 &kp BSLH
-&mt LCTRL TAB         &hml LCTRL A          &hml LALT S           &hml LSHFT D          &hml LGUI F           &hlt 1 G              &kp H                 &hmr RGUI J           &hmr RSHFT K          &hmr RALT L           &hmr RCTRL SEMI       &kp MINUS
+&mt LCTRL TAB         &hm_a                 &hm_s                 &hml LSHFT D          &hm_f                 &hlt LOWER G              &kp H                 &hm_j                 &hmr RSHFT K          &hm_l                 &hm_semi              &kp MINUS
 &kp LSHFT             &kp Z                 &kp X                 &kp C                 &kp V                 &kp B                 &kp C_MUTE            &none                 &kp N                 &ctrl_m_enter         &kp COMMA             &kp DOT               &kp FSLH              &kp RSHFT
-&kp LALT              &kp LALT              &none                 &kp LGUI              &lt 1 LANG2           &kp SPACE             &kp RET               &lt 2 LANG1           &kp TAB               &kp LC(LS(LG(N4)))    &kp RALT              &hyper_eisu
+&kp LALT              &kp LALT              &ng_on                &kp LGUI              &lt LOWER LANG2       &kp SPACE             &kp RET               &lt RAISE LANG1           &kp TAB               &kp LC(LS(LG(N4)))    &kp RALT              &hyper_eisu
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_enc>;
         };
+
+        // 長巻モードのレイヤー（tools/nagamaki/gen_nagamaki.py で作る。手で直さない）
+        // >>> NAGAMAKI-LAYERS
+        ng_layer {
+            display-name = "Naga";
+            bindings = <
+&trans           &ngm_q           &ngm_w           &ngm_e           &ngm_r           &ngm_t           &ngm_y           &ngm_u           &ngm_i           &ngm_o           &ngm_p           &trans
+&ng_ctrl_tap 0 TAB &ngm_a           &ngm_s           &mo 3            &ngm_f           &ngm_g           &ngm_h           &ngm_j           &mo 4            &ngm_l           &ngm_semicolon   &trans
+&trans           &ngm_z           &ngm_x           &ngm_c           &ngm_v           &ngm_b           &trans           &trans           &ngm_n           &ngm_m           &ngm_comma       &ngm_period      &ngm_slash       &trans
+&ng_alt          &ng_alt          &ng_off          &ng_gui          &ng_off_lt 8 0   &ng_space 2 SPACE &trans           &trans           &trans           &trans           &ng_alt          &ng_hyper
+            >;
+        };
+        ng_sp_layer {
+            display-name = "NagaSp";
+            bindings = <
+&trans           &ng_ze           &ng_gi           &ng_de           &ng_zi           &ng_zo           &ng_ba           &ng_da           &ng_texi         &ng_zu           &ng_bu           &trans
+&trans           &ng_za           &ng_ge           &trans           &ng_ga           &ng_do           &ng_gu           &ng_dexi         &trans           &ng_go           &ng_du           &trans
+&trans           &ng_fa           &ng_fi           &ng_fe           &ng_di           &ng_fo           &trans           &trans           &ng_bo           &ng_be           &ng_sixe         &ng_bi           &ng_slS          &trans
+&trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
+            >;
+        };
+        ng_d_layer {
+            display-name = "NagaD";
+            bindings = <
+&trans           &none            &none            &none            &none            &none            &ngm_d_y         &ng_ri           &ngm_d_i         &ng_o            &ngm_d_p         &trans
+&trans           &none            &none            &trans           &none            &none            &ng_ma           &ng_nn           &none            &ngm_d_l         &ng_tu           &trans
+&trans           &none            &none            &none            &none            &none            &trans           &trans           &ngm_d_n         &ngm_d_m         &ngm_d_comma     &ngm_d_period    &ng_nu           &trans
+&trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
+            >;
+        };
+        ng_k_layer {
+            display-name = "NagaK";
+            bindings = <
+&trans           &ng_se           &ng_e            &ng_ra           &ng_mo           &ng_so           &none            &none            &none            &none            &none            &trans
+&trans           &ng_sa           &ng_ke           &none            &ng_re           &ng_dt           &none            &none            &trans           &none            &none            &trans
+&trans           &ngm_k_z         &ngm_k_x         &ngm_k_c         &ng_xo           &ngm_k_b         &trans           &trans           &none            &none            &none            &none            &none            &trans
+&trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
+            >;
+        };
+        ng_dsp_layer {
+            display-name = "NagaDSp";
+            bindings = <
+&trans           &none            &none            &none            &none            &none            &ng_pa           &none            &ng_tixe         &none            &ng_pu           &trans
+&trans           &none            &none            &trans           &none            &none            &none            &none            &none            &ng_zixe         &none            &trans
+&trans           &none            &none            &none            &none            &none            &trans           &trans           &ng_po           &ng_pe           &ng_vu           &ng_pi           &none            &trans
+&trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
+            >;
+        };
+        ng_ksp_layer {
+            display-name = "NagaKSp";
+            bindings = <
+&trans           &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &trans
+&trans           &none            &none            &none            &none            &none            &none            &none            &trans           &none            &none            &trans
+&trans           &ng_uxe          &ng_uxi          &ng_uxo          &none            &ng_dexyu        &trans           &trans           &none            &none            &none            &none            &none            &trans
+&trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
+            >;
+        };
+        ng_plain_layer {
+            display-name = "NagaPlain";
+            bindings = <
+&trans           &kp Q            &kp W            &kp E            &kp R            &kp T            &kp Y            &kp U            &kp I            &kp O            &kp P            &trans
+&trans           &kp A            &kp S            &kp D            &kp F            &kp G            &kp H            &kp J            &kp K            &kp L            &kp SEMI         &trans
+&trans           &kp Z            &kp X            &kp C            &kp V            &kp B            &trans           &trans           &kp N            &kp M            &kp COMMA        &kp DOT          &kp FSLH         &trans
+&trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
+            >;
+        };        // <<< NAGAMAKI-LAYERS
 
         lower_layer {
             display-name = "Lower";
             bindings = <
 &trans            &none             &none             &none             &none             &none             &kp LBKT          &kp N7            &kp N8            &kp N9            &kp N0            &kp RBKT
-&trans            &kp TAB           &kp LG(SPACE)     &kp LS(LG(LBKT))  &kp LS(LG(RBKT))  &kp LG(RBKT)      &kp FSLH          &kp N4            &kp N5            &kp N6            &kp MINUS         &kp PLUS
+&trans            &kp TAB           &kp LG(SPACE)     &lower_mod LSHFT LS(LG(LBKT)) &lower_mod LGUI LS(LG(RBKT))  &kp LG(RBKT)      &kp FSLH          &kp N4            &kp N5            &kp N6            &kp MINUS         &kp PLUS
 &trans            &none             &kp LG(W)         &none             &none             &none             &trans            &trans            &kp N0            &kp N1            &kp N2            &kp N3            &kp DOT           &none
-&trans            &trans            &trans            &trans            &trans            &trans            &trans            &mo 3             &kp EQUAL         &trans            &trans            &trans
+&trans            &trans            &trans            &trans            &trans            &trans            &trans            &mo ADJUST        &kp EQUAL         &trans            &trans            &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_enc>;
         };
@@ -158,7 +832,7 @@
 &trans      &none       &none       &none       &none       &none       &kp TILDE   &kp SQT     &kp DQT     &kp UNDER   &kp EQUAL   &kp BSPC
 &trans      &kp LCTRL   &kp LALT    &kp LSHFT   &kp LGUI    &none       &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT   &none       &kp DEL
 &trans      &none       &none       &none       &none       &kp GRAVE   &trans      &trans      &kp HOME    &kp RET     &kp PG_UP   &kp END     &none       &trans
-&trans      &trans      &trans      &trans      &mo 3       &mo 3       &trans      &trans      &trans      &trans      &trans      &trans
+&trans      &trans      &trans      &trans      &mo ADJUST  &mo ADJUST  &trans      &trans      &trans      &trans      &trans      &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_enc>;
         };
