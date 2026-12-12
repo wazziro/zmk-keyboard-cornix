@@ -93,7 +93,7 @@
             hold-trigger-key-positions = <KEYS_R THUMBS>;
             hold-trigger-on-release;
         };
-        // G：長押しで Lower（左手で押さえて、右手で数字を打つ）。判定はホームロウ・モッドと同じ
+        // G：長押しで Raise（左手で押さえて、右手で矢印などを打つ）。判定はホームロウ・モッドと同じ
         hlt: home_row_layer_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -760,7 +760,7 @@
             display-name = "Base";
             bindings = <
 &kp ESC               &kp Q                 &kp W                 &kp E                 &kp R                 &kp T                 &kp Y                 &kp U                 &kp I                 &kp O                 &kp P                 &kp BSLH
-&mt LCTRL TAB         &hm_a                 &hm_s                 &hml LSHFT D          &hm_f                 &hlt LOWER G              &kp H                 &hm_j                 &hmr RSHFT K          &hm_l                 &hm_semi              &kp MINUS
+&mt LCTRL TAB         &hm_a                 &hm_s                 &hml LSHFT D          &hm_f                 &hlt RAISE G              &kp H                 &hm_j                 &hmr RSHFT K          &hm_l                 &hm_semi              &kp MINUS
 &kp LSHFT             &kp Z                 &kp X                 &kp C                 &kp V                 &kp B                 &kp C_MUTE            &none                 &kp N                 &ctrl_m_enter         &kp COMMA             &kp DOT               &kp FSLH              &kp RSHFT
 &kp LALT              &kp LALT              &ng_on                &kp LGUI              &lt LOWER LANG2       &kp SPACE             &kp RET               &lt RAISE LANG1           &kp TAB               &kp LC(LS(LG(N4)))    &kp RALT              &hyper_eisu
             >;
