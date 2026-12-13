@@ -106,7 +106,47 @@
             hold-trigger-key-positions = <KEYS_R THUMBS>;
             hold-trigger-on-release;
         };
-        // Lower の D・F：押さえている間は修飾キー（D は ⇧、F は ⌘）、短く押すと前のタブへ・次のタブへ
+        // B・N：長押しで Lower。使う機能のある手の反対側で押さえる
+        // B は左手で押さえて右手で数字、N は右手で押さえて左手で ⌘＋Space・タブの切り替え・⌘＋W（親指で Lower キーを押さなくて済むように）
+        // B は G の長押し（Raise）と同じ hlt を使う。N 用はその右手版
+        hlt_r: home_row_layer_tap_right {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&kp>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <HRM_TAPPING_TERM>;
+            retro-tap;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+            hold-trigger-on-release;
+        };
+        // V・M：長押しで ⇧（Space の長押しと同じ。反対の手で文字を押す）。判定はホームロウ・モッドと同じ
+        // V は左手のホームロウ・モッドの retro-tap 版（hml_rt）をそのまま使う。M は短く押すと今までの M（⌃ を押していれば Enter）
+        hmr_m: home_row_mod_right_m {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&ctrl_m_enter>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <HRM_TAPPING_TERM>;
+            retro-tap;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+            hold-trigger-on-release;
+        };
+        // D＋F・J＋K のコンボの中身：同時に押してすぐ離すと英数・かな、押さえたままほかのキーを押すと ⇧⌘
+        // ⇧⌘＋T などを D・F 同時押しで押しても、英数に切り替わらず ⇧⌘ として効くように
+        // hold-preferred：押さえている間にほかのキーを押したら ⇧⌘。retro-tap：何も押さずに離したら（長く押していても）英数・かな
+        combo_mod_tap: combo_mod_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            retro-tap;
+        };
+        // Lower の A・S・D・F：押さえている間は Base と同じ並びの修飾キー（A ⌃・S ⌥・D ⇧・F ⌘）、短く押すと Tab・⌘Space・⇧⌘[・⇧⌘]
         // Lower では D・F がホームロウ・モッドにならないので、D を押さえて O・P（9・0）で ( )、F を押さえて数字で ⌘＋数字を打てるように
         lower_mod: lower_mod {
             compatible = "zmk,behavior-hold-tap";
@@ -837,7 +877,7 @@
             display-name = "Lower";
             bindings = <
 &trans            &kp N1            &kp N2            &kp N3            &kp N4            &kp N5            &kp N6            &kp N7            &kp N8            &kp N9            &kp N0            &kp BSPC
-&trans            &kp TAB           &kp LG(SPACE)     &lower_mod LSHFT LS(LG(LBKT)) &lower_mod LGUI LS(LG(RBKT))  &kp LG(RBKT)      &kp FSLH          &kp LBKT          &kp RBKT          &none             &kp PLUS          &kp MINUS
+&trans            &lower_mod LCTRL TAB &lower_mod LALT LG(SPACE) &lower_mod LSHFT LS(LG(LBKT)) &lower_mod LGUI LS(LG(RBKT))  &kp LG(RBKT)      &kp FSLH          &kp LBKT          &kp RBKT          &none             &kp PLUS          &kp MINUS
 &trans            &none             &kp LG(W)         &none             &none             &none             &trans            &trans            &none             &none             &none             &none             &kp DOT           &none
 &trans            &trans            &trans            &trans            &trans            &trans            &trans            &mo ADJUST        &kp EQUAL         &trans            &trans            &trans
             >;
