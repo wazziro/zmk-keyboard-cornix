@@ -847,9 +847,9 @@
         raise_layer {
             display-name = "Raise";
             bindings = <
-&trans      &none       &none       &none       &none       &none       &kp TILDE   &kp SQT     &kp DQT     &kp UNDER   &kp EQUAL   &kp BSPC
+&trans      &kp EXCL    &kp AT      &kp HASH    &kp DLLR    &kp PRCNT   &kp CARET   &kp AMPS    &kp ASTRK   &kp LPAR    &kp RPAR    &kp BSPC
 &trans      &kp LCTRL   &kp LALT    &kp LSHFT   &kp LGUI    &none       &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT   &none       &kp DEL
-&trans      &none       &none       &none       &none       &kp GRAVE   &trans      &trans      &kp HOME    &kp RET     &kp PG_UP   &kp END     &none       &trans
+&trans      &kp TILDE   &kp SQT     &kp DQT     &kp UNDER   &kp GRAVE   &trans      &trans      &kp HOME    &kp RET     &kp PG_UP   &kp END     &none       &trans
 &trans      &trans      &trans      &trans      &mo ADJUST  &mo ADJUST  &trans      &trans      &trans      &trans      &trans      &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_enc>;
